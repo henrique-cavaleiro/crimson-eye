@@ -66,7 +66,7 @@ done
 
 | Horror | Eldritch |
 | --- | --- |
-| ![Horror](./img/image-4.png) | ![Eldritch](img/image-1.png) |
+| ![Horror](img/image-4.png) | ![Eldritch](img/image-1.png) |
 | **Companion** | **Cyber** |
 | ![Companion](img/image-2.png) | ![Cyber](img/image-3.png) |
 
