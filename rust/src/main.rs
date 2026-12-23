@@ -611,10 +611,6 @@ fn main() -> eframe::Result {
         return Ok(());
     }
     let args: Vec<String> = std::env::args().collect();
-    if args.iter().any(|a| a == "--background") {
-        background::run(&args);
-        return Ok(());
-    }
     // Linux: launch the Wayland background.
     #[cfg(target_os = "linux")]
     if args.iter().any(|a| a == "--background") {
