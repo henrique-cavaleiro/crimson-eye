@@ -1,3 +1,5 @@
+// Wayland background mode is Linux-only.
+#[cfg(target_os = "linux")]
 mod background;
 mod gpu;
 mod render;
@@ -611,6 +613,19 @@ fn main() -> eframe::Result {
     let args: Vec<String> = std::env::args().collect();
     if args.iter().any(|a| a == "--background") {
         background::run(&args);
+        return Ok(());
+    }
+    // Linux: launch the Wayland background.
+    #[cfg(target_os = "linux")]
+    if args.iter().any(|a| a == "--background") {
+        background::run(&args);
+        return Ok(());
+    }
+
+    // Other platforms: background mode is not supported.
+    #[cfg(not(target_os = "linux"))]
+    if args.iter().any(|a| a == "--background") {
+        eprintln!("Background mode is currently only supported on Linux.");
         return Ok(());
     }
     let options = eframe::NativeOptions {
