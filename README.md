@@ -12,7 +12,7 @@ A real-time 3D ASCII eyeball that follows your mouse, with four personalities
 | `plasma/` | KDE Plasma 6 wallpaper that sits under the desktop icons |
 
 ## Python
-
+  
 ```sh
 cd python
 python -m venv .venv
