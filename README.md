@@ -4,7 +4,7 @@ A real-time 3D ASCII eyeball that follows your mouse, with four personalities
 (Horror, Cyber, Companion, Eldritch).
 
 ![Crimson Eye, Horror personality](img/image.png)
-
+  
 | Folder | What it is |
 | --- | --- |
 | `python/` | The original version: NumPy + Numba rendering, pygame display, Tk settings |
