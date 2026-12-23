@@ -1,0 +1,5 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": { "Id": "org.crimson.eye", "Name": "Crimson Eye" },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
