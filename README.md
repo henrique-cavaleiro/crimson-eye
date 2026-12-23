@@ -4,7 +4,7 @@ A real-time 3D ASCII eyeball that follows your mouse, with four personalities
 (Horror, Cyber, Companion, Eldritch).
 
 | Folder | What it is |
-|---|---|
+| --- | --- |
 | `python/` | The original version: NumPy + Numba rendering, pygame display, Tk settings |
 | `rust/` | Rust port with an egui settings panel and GPU (OpenGL) or CPU rendering |
 | `plasma/` | KDE Plasma 6 wallpaper that sits under the desktop icons |
@@ -56,3 +56,22 @@ done
 
 `qsb` is part of Qt Shader Tools.
 
+---
+
+## Images
+
+### Crimson
+
+![crimson](./img/image.png)
+
+### Eldritch
+
+![eldritch](/img/image-1.png)
+
+### Companion
+
+![companion](/img/image-2.png)
+
+### Cyber
+
+![cyber](/img/image-3.png)
