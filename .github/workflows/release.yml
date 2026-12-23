@@ -1,0 +1,63 @@
+
+name: Crimson Eye Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build Linux release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Rust
+        run: rustup update stable
+
+      - name: Build Rust application
+        working-directory: rust
+        run: cargo build --release
+
+      - name: Package Rust application
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          BIN_NAME="$(cargo metadata \
+            --manifest-path rust/Cargo.toml \
+            --no-deps \
+            --format-version 1 |
+            jq -r '.packages[0].targets[]
+              | select(.kind | index("bin"))
+              | .name' | head -n1)"
+
+          test -n "$BIN_NAME"
+
+          mkdir -p dist
+
+          cp "rust/target/release/$BIN_NAME" dist/
+          cp README.md dist/
+          cp LICENSE dist/
+
+          tar -czf crimson-eye-linux-x86_64.tar.gz \
+            -C dist .
+
+      - name: Package KDE Plasma wallpaper
+        run: |
+          cd plasma
+          zip -r ../crimson-eye-plasma6.zip org.crimson.eye
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" \
+            crimson-eye-linux-x86_64.tar.gz \
+            crimson-eye-plasma6.zip \
+            --clobber
