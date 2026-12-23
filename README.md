@@ -3,6 +3,8 @@
 A real-time 3D ASCII eyeball that follows your mouse, with four personalities
 (Horror, Cyber, Companion, Eldritch).
 
+![Crimson Eye, Horror personality](img/image.png)
+
 | Folder | What it is |
 | --- | --- |
 | `python/` | The original version: NumPy + Numba rendering, pygame display, Tk settings |
@@ -13,6 +15,8 @@ A real-time 3D ASCII eyeball that follows your mouse, with four personalities
 
 ```sh
 cd python
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 python crimson_eye.py
 ```
@@ -58,20 +62,18 @@ done
 
 ---
 
-## Images
+## Personalities
 
-### Crimson
+| Horror | Eldritch |
+| --- | --- |
+| ![Horror](./img/image-4.png) | ![Eldritch](img/image-1.png) |
+| **Companion** | **Cyber** |
+| ![Companion](img/image-2.png) | ![Cyber](img/image-3.png) |
 
-![crimson](./img/image.png)
+## Credits
 
-### Eldritch
+The wallpaper's character atlas was rendered from DejaVu Sans Mono Bold.
 
-![eldritch](/img/image-1.png)
+## License
 
-### Companion
-
-![companion](/img/image-2.png)
-
-### Cyber
-
-![cyber](/img/image-3.png)
+[MIT](LICENSE)
